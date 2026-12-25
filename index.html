@@ -1,0 +1,29 @@
+<!doctype html><html lang="ku" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>R9 AI</title><style>
+:root{--bg:#fff;--fg:#111;--b:#eee;--a:#5b4bdb;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--b:#252525}}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:16px system-ui}
+header{text-align:center;padding:10px}header small{display:block;opacity:.6}
+#log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{background:var(--b);padding:10px 14px;border-radius:16px;max-width:85%;white-space:pre-wrap;align-self:flex-start}
+.u{background:var(--a);color:#fff;align-self:flex-end}
+form{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+input{flex:1;min-width:0;font:inherit;padding:12px;border-radius:12px;border:1px solid #888;background:var(--bg);color:var(--fg)}
+button{font:inherit;border:0;border-radius:12px;background:var(--a);color:#fff;padding:0 18px}
+</style></head><body>
+<header><b>✨ R9 AI</b><small>ژیریا دەستکرد دبیت خەلەتیێ بکەت. پێزانینێن گرنگ پشتڕاست بکە.</small></header>
+<div id="log"><div class="m">سلاڤ! چ تە دڤێت ژ من بپرسە.</div></div>
+<form id="f"><input id="q" dir="auto" autocomplete="off" maxlength="2000" placeholder="پسیارا خۆ بنڤیسە…"><button id="s">فرێکرن</button></form>
+<script>
+const history=[];
+function add(t,c){const d=document.createElement('div');d.className='m '+c;d.dir='auto';d.textContent=t;log.append(d);log.scrollTop=log.scrollHeight;return d}
+f.onsubmit=async e=>{e.preventDefault();const text=q.value.trim();if(!text||s.disabled)return;
+q.value='';add(text,'u');const out=add('…','');s.disabled=true;
+history.push({role:'user',parts:[{text}]});
+try{const r=await fetch('/api/chat',{method:'POST',body:JSON.stringify({history:history.slice(-11)})});
+if(!r.ok)throw r.status;const {answer}=await r.json();out.textContent=answer;history.push({role:'model',parts:[{text:answer}]})}
+catch(err){history.pop();out.textContent='خەلەتیەک چێبوو ('+err+'). هیڤیە دووبارە تاقی بکەڤە.'}
+s.disabled=false}
+</script></body></html>
